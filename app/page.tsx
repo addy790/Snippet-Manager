@@ -1,11 +1,11 @@
 import SnippetForm from "@/components/SnippetForm";
 import SnippetList from "@/components/SnippetList";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
 
 async function getSnippets() {
-  const res = await fetch("http://localhost:3000/api/snippets", {
-    cache: "no-store",
-  });
-  return res.json();
+  return prisma.snippet.findMany();
 }
 
 export default async function Home() {
