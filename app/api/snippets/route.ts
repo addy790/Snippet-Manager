@@ -22,4 +22,4 @@ export async function POST(request: Request) {
   });
   
   return NextResponse.json(snippet, { status: 201 });  // 201 = "Created"
-}    
+}
