@@ -24,7 +24,7 @@ export default function SnippetList({ snippets, showDelete = false }: Props) {
 
   async function handleDelete(id: number) {
     if (!window.confirm("Delete this snippet?")) return;
-    await fetch(`/api/snippets/${id}`, { method: "DELETE" });
+   await fetch(`/api/snippets?id=${id}`, { method: "DELETE" });
     window.location.reload();
   }
 
